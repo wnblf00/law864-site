@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>白律師法網</title>
-<meta name="description" content="白律師法網（Law864.com）：白宗弘律師的線上法律服務入口。案件快篩、AI 法律問答、書狀、預約諮詢、法律影片與常見問題。">
+<meta name="description" content="白律師法網（Law864.com）：白宗弘律師的線上法律服務入口。案件快篩、法律AI問答、書狀、預約諮詢、法律影片與常見問題。法律AI 回答前先查證法條與判決，不編造出處。">
 <link rel="canonical" href="https://law864.com/">
 <meta property="og:title" content="白律師法網｜白宗弘律師">
-<meta property="og:description" content="案件快篩、AI 法律問答、書狀、預約諮詢、法律影片與常見問題。">
+<meta property="og:description" content="案件快篩、法律AI問答、書狀、預約諮詢、法律影片與常見問題。">
 <meta property="og:url" content="https://law864.com/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
   "@type": "LegalService",
   "name": "白律師法網",
   "url": "https://law864.com/",
-  "description": "白宗弘律師線上法律服務：案件快篩、AI 法律問答、書狀、預約諮詢。",
+  "description": "白宗弘律師線上法律服務：案件快篩、法律AI問答、書狀、預約諮詢。",
   "areaServed": "TW",
   "employee": {"@type": "Person", "name": "白宗弘", "jobTitle": "律師"}
 }
@@ -232,7 +232,7 @@ footer a{color:#D6DEEA}
     <a class="brand" href="#top"><b>白律師法網</b><span>LAW864.COM</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">選單</button>
     <nav class="nav" id="nav">
-      <a href="#ask">AI 問答</a>
+      <a href="#ask">法律AI</a>
       <a href="#screening">案件快篩</a>
       <a href="#areas">承辦領域</a>
       <a href="#docs">書狀</a>
@@ -261,9 +261,9 @@ footer a{color:#D6DEEA}
       </div>
 
       <div class="ai" aria-labelledby="aiTitle">
-        <div class="ai-head"><h2 id="aiTitle">AI 法律問答</h2><span class="pill free">免費</span></div>
+        <div class="ai-head"><h2 id="aiTitle">法律AI</h2><span class="pill free">免費</span></div>
         <div class="chat" id="chat" aria-live="polite">
-          <div class="msg bot">您好，AI 問答服務建置中，尚未上線。請先使用下方「案件快篩」整理案情，再透過 LINE 傳給白律師；急件請直接點右下角 LINE 諮詢。</div>
+          <div class="msg bot">您好，這裡是白律師法網的「法律AI」。和一般聊天機器人不同：回答前會先查證台灣現行法條與法院判決，只引用真實存在的出處，不憑空編造法條或案號。服務建置中，尚未上線；請先使用下方「案件快篩」整理案情，再透過 LINE 傳給白律師；急件請直接點右下角 LINE 諮詢。</div>
         </div>
         <form id="aiForm">
           <textarea id="aiInput" aria-label="您的問題" maxlength="1000" placeholder="例如：警察通知我去做筆錄，可以帶律師嗎？" required></textarea>
@@ -274,7 +274,7 @@ footer a{color:#D6DEEA}
           <button type="button" class="chip">告訴乃論多久內要提告？</button>
           <button type="button" class="chip">協議離婚要件</button>
         </div>
-        <p class="fine">AI 回覆為一般法律資訊，不構成個案法律意見，亦不成立委任關係。請勿輸入身分證字號、帳號等個資。個案請預約律師諮詢。</p>
+        <p class="fine">法律AI 的回答以查證過的法條與判決為依據，仍屬一般法律資訊，不構成個案法律意見，亦不成立委任關係。請勿輸入身分證字號、帳號等個資。個案請預約律師諮詢。</p>
       </div>
     </div>
   </section>
@@ -457,7 +457,7 @@ footer a{color:#D6DEEA}
     <b>白律師法網</b>
     <p id="firmInfo"></p>
     <div class="socials" id="socials"></div>
-    <p>本網站內容僅供一般法律資訊參考，不構成法律意見；AI 問答不成立委任關係。個案請與律師確認。</p>
+    <p>本網站內容僅供一般法律資訊參考，不構成法律意見；法律AI 問答不成立委任關係。個案請與律師確認。</p>
     <p><a href="privacy.html">隱私權政策</a></p>
     <p>本網站同時為「白律師說法影片上傳」應用程式之首頁，該應用程式由網站經營者本人用於將影片上傳至其本人之 YouTube 頻道。</p>
     <p>© <span id="yr"></span> 白宗弘律師 · Law864.com</p>
@@ -540,7 +540,7 @@ async function ask(q) {
   q = q.trim(); if (!q) return;
   addMsg(q, "me"); $("#aiInput").value = "";
   if (!CONFIG.aiEndpoint) {
-    addMsg("AI 問答服務建置中，尚未上線，無法在此回答。請使用「案件快篩」整理案情後複製摘要，透過 LINE 傳給白律師；急件請點右下角 LINE 諮詢。", "bot");
+    addMsg("法律AI 服務建置中，尚未上線，無法在此回答。請使用「案件快篩」整理案情後複製摘要，透過 LINE 傳給白律師；急件請點右下角 LINE 諮詢。", "bot");
     return;
   }
   $("#aiSend").disabled = true;
